@@ -1,0 +1,93 @@
+anjos_data_string = """
+1	1	Vehuiah
+2	2	Jeliel
+3	3	Sitael
+4	4	Elemiah
+5	5	Mahasiah
+6	6	Lelahel
+7	7	Achaiah
+8	8	Cahethel
+9	9	Haziel
+10	10	Aladiah
+11	11	Laoviah
+12	12	Hahaiah
+13	13	Yesalel
+14	14	Mebahel
+15	15	Hariel
+16	16	Hekamiah
+17	17	Lauviah
+18	18	Caliel
+19	19	Leuviah
+20	20	Pahaliah
+21	21	Nelchael
+22	22	Ieiaiel
+23	23	Melahel
+24	24	Haheuiah
+25	25	Nith-Haiah
+26	26	Haaiah
+27	27	Ierathel
+28	28	Seheiah
+29	29	Reyel
+30	30	Omael
+31	31	Lecabel
+32	32	Vasahiah
+33	33	Iehuiah
+34	34	Lehahiah
+35	35	Chavakiah
+36	36	Menadel
+37	37	Aniel
+38	38	Haamiah
+39	39	Rehael
+40	40	Ieiazel
+41	41	Hahahel
+42	42	Mikael
+43	43	Veuliah
+44	44	Yelaiah
+45	45	Sealiah
+46	46	Ariel
+47	47	Asaliah
+48	48	Mihael
+49	49	Vehuel
+50	50	Daniel
+51	51	Hahasiah
+52	52	Imamaiah
+53	53	Nanael
+54	54	Nithael
+55	55	Mebahiah
+56	56	Poiel
+57	57	Nemamiah
+58	58	Ieialel
+59	59	Hahael
+60	60	Mitzrael
+61	61	Umabel
+62	62	Iah-Hel
+63	63	Anauel
+64	64	Mehiel
+65	65	Damabiah
+66	66	Manakel
+67	67	Ayel
+68	68	Habuhiah
+69	69	Rochel
+70	70	Yabamiah
+71	71	Haiaiel
+72	72	Mumiah
+"""
+
+anjos_data = []
+for line in anjos_data_string.strip().split('\n'):
+    parts = line.split('\t')
+    if len(parts) >= 3:
+        try:
+            id_val = int(parts[0])
+            number_val = int(parts[1])
+            nome_val = parts[2].strip()
+            anjos_data.append((id_val, number_val, nome_val))
+        except ValueError:
+            print(f"Skipping invalid line: {line}")
+
+if anjos_data:
+    cursor.executemany("INSERT INTO anjos (id, number, nome) VALUES (?, ?, ?)", anjos_data)
+    con.commit()
+    print(f"{len(anjos_data)} records inserted into 'anjos' table.")
+else:
+    print("No data to insert.")
